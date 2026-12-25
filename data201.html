@@ -108,7 +108,7 @@
         This defines all 6 tables with appropriate data types, and establishes primary and foreign key constraints. 
         It also created our City table (1 = Los Angeles, 2 = San Diego, 3 = San Francisco). 
       </p>
-    <img src="setup.png" alt="SQL airBnB Setup" />
+    <img src="setup.png" alt="SQL airBnB Setup" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;" />
     <br>
     <h3>create_csv.py</h3>
     <p>
@@ -116,7 +116,7 @@
       To combat this, we decided to use a Python script (create_csv.py) to automatically clean the data and load into MySQL.
       This file clears the tables from airBnB.sql before loading, so it is safe to re-run on its own.
     </p>
-    <img src="load.png" alt="Python Output" />
+    <img src="load.png" alt="Python Output" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;"/>
     <br>
     <h3>view_clean_listings.sql</h3>
     <p>
@@ -238,17 +238,25 @@
         <h2>05. CONCLUSION</h2>
         <h3>Analysis</h3>
         <p>
-          ...
+          Our results show that although these cities are all major California travel destinations, they operate as very different short-term rental markets.
+In terms of pricing, San Diego is the most expensive market and Los Angeles is the least. 
+          When looking into availability, we saw that each city's listings are distributed differently. 
+          San Francisco and San Diego are concentrated in a small number of popular areas, where as Los Angeles is much more spread out.
+          We observed that review activity grew steadily in all three cities throughout the 2010s, then dropped sharply in 2020 by about 39% in Los Angeles, 15% in San Diego, and 59% in San Francisco. 
+          Activity recovered past pre-pandemic levels by 2021 in San Diego and by 2022 in Los Angeles and San Francisco, which shows how strongly COVID-19 disrupted short-term rentals and how quickly the demand came back.
+          <b>Overall, </b>these results suggest that San Diego is a high-priced, highly regulated vacation market concentrated around its beaches, San Francisco is a compact market centered around downtown, and Los Angeles is a large, spread-out, and more affordable market with a high share of long-term and unlicensed listings.
         </p>
         <br>
         <h3>Limitations</h3>
         <p>
-          ....
+          One of the main limitations to keep in mind when interpreting these results is the use of single snapshot data for each city. Prices, availability, and listing counts can change throughout the year depending on factors such as seasons, weather patterns, major events, etc. Our findings apply specifically to the range of data we are working with, and long term trends can differ when using different data snapshots.
+          <br>
+          Another major limitation is that the price feature reflects a nightly rate advertised by the host, not the amount that guests actually paid. Some extreme values are placeholders that hosts use to block their calendars. Our workaround to reduce the effect of these extreme values was creating the Clean_Listings view.
         </p>
         <br>
         <h3>Future Work</h3>
         <p>
-          ....
+          For future development of our project, there are several realistic next steps we could take using the same data source and tools. <b>First, </b> we could add Inside Airbnb's calendar files for each city, which would give us actual availability and date-specific prices instead of one advertised rate per listing. Since Inside Airbnb also publishes new snapshots every quarter, we could load additional snapshots into our existing schema to compare prices and review activity across seasons and years. <b>Second, </b> we could compare listings within the same room type and neighborhood to better isolate the effects of licensing and minimum-stay requirements on price. 
         </p>
       </div>
     </section> 

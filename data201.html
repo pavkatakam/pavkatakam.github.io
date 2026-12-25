@@ -79,13 +79,6 @@
     <section>
       <div class="content-block">
         <h2>02. DATASET SCHEMA</h2>
-        <h3>Dataset Cleaning</h3>
-        <p>
-          We found unusually low and high advertised prices, including several listings priced at around $4 per night and a maximum price of $99,999. 
-          To reduce the effect of extreme prices in our analysis, we created the Clean_Listings view using a price range of $20 to $5,000. 
-          The view contains 55,988 listings, compared with 64,627 records in the Listing table.
-        </p>
-        <br>
         <h3>Schema</h3>
         <p>
           To eliminate duplicate data and prevent any anomalies in the Inside Airbnb csv files, we designed a six-table relational schema (City, Neighbourhood, Host, Listing, Reviewer, and Review) in MySQL.
@@ -114,46 +107,25 @@
         To set up our database, we first created our schema (airBnB.sql) in MySQL Workbench. 
         This defines all 6 tables with appropriate data types, and establishes primary and foreign key constraints. 
         It also created our City table (1 = Los Angeles, 2 = San Diego, 3 = San Francisco). 
-        When loading our data directly into MySQL Workbench, we ran into some technical difficulties due to the size of the files we were loading. 
-        To combat this, we decided to use a Python script (create_csv.py) to automatically clean the data and load into MySQL.
       </p>
     <br>
-    <h3>...</h3>
+    <h3>create_csv.py</h3>
     <p>
-      ...
+      When loading our data directly into MySQL Workbench, we ran into some technical difficulties due to the size of the files we were loading. 
+      To combat this, we decided to use a Python script (create_csv.py) to automatically clean the data and load into MySQL.
+      This file clears the tables from airBnB.sql before loading, so it is safe to re-run on its own.
     </p>
-  </div>
-</section>
-
-    
-<section class="split-block" style="align-items: center;">
-  <!-- Left Column: Phone Video Graphic -->
-  <div class="split-image">
-    <!-- 
-      autoplay: starts the video automatically
-      loop: makes it repeat infinitely
-      muted: required by modern browsers to allow autoplay
-      playsinline: keeps it from opening full-screen on mobile phones
-    -->
-    <video autoplay loop muted playsinline class="portfolio-video">
-      <source src="feed.mp4" type="video/mp4">
-      Your browser does not support the video tag.
-    </video>
-  </div>
-
-  <!-- Right Column: Content and Quote -->
-  <div class="split-text">
     <br>
-    <p style="color: #6b7280;">
-      In addition, Pikmin Bloom’s current game structure requires specific tapping and dragging of objects, sometimes leading to a considerable amount of mis-taps. For example, nectar is fed to pikmin in order to increase their maturity to the flower stage. The original game play requires users to individually drag nectar in order to feed their pikmin. 
-    </p>
-    
-    <h3>
-      …feeding my pikmin can cause the app to lag and sometimes the nectar doesn't drag to the pikmin I want it to go to… - 'C'
-    </h3>
-    <br>
+    <h3>view_clean_listings.sql</h3>
     <p>
-      We decided to create larger create larger interaction areas, specifically a “bulk feed” button for feeding nectar to pikmin. In the new game play, users will be able to choose which type of nectar to feed their pikmin and the amount.
+      During the data exploration process, we found unusually low and high advertised prices, including several listings priced at around $4 per night and a maximum price of $99,999. 
+      To reduce the effect of extreme prices in our analysis, we created the Clean_Listings view using a price range of $20 to $5,000. 
+      The view contains 55,988 listings, compared with 64,627 records in the Listing table.
+    </p>
+    <h3>index.sql</h3>
+    <p>
+      An index in MySQL is a data structure used to quickly locate rows with specific column values without scanning an entire table sequentially.
+      We created indexes to make the review-date and price queries run faster due to large number of rows that our queries would have to sort through. 
     </p>
   </div>
 </section>
@@ -166,22 +138,15 @@
           We first tested our prototypes by asking users to find common game features from our newly redesigned home screen. Our users were able to easily find these features, leading to questions about the general layout and UI of the homescreen.
         </p>
         <br>
-
-    <section class="case-image-container">
-      <img src="before1.png" alt="Before and After of Pikmin Bloom Home Screen" class="case-main-img" />
-    </section>
-        
         <h3>A new feature...</h3>
         <p>
           During user testing, one of our participants brought up the idea of <b>selective feeding.</b> The underlying issue with the original game’s feeding mechanic was that it required players to hold and drag their finger to feed multiple Pikmin. We decided to follow the game’s pre-existing conventions for multi-selection screens to allow the user to select which specific Pikmin to feed.
         </p>
         <br>
-
-    <section class="case-image-container">
-      <img src="before2.png" alt="Before and After of Feeding Interaction" class="case-main-img" />
-    </section>
       </div>
+    </section>
 
+    <section>
       <div class="content-block">
         <h2>05. REFLECTION</h2>
         <p>

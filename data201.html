@@ -65,7 +65,7 @@
     <h3>Inside Airbnb</h3>
     <p>
       All data came from the <a href="https://insideairbnb.com/get-the-data/">Inside Airbnb</a> snapshots compiled on June 15, 2026 (Los Angeles), June 27, 2026 (San Diego), and June 14, 2026 (San Francisco). 
-      We used the listing and review files for each city which came from the same snapshot.
+      We used the listing (listings.csv) and review (review.csv) files for each city which came from the same snapshot.
       Across all 3 cities, there were a total of 64,627 listings and 3,243,806 reviews, as well as 19 features per listing (such as listing id, property name, price, room type, and more) and 6 features per review (such as review id, reviewer id, comments, and more). 
     </p>
   </div>
@@ -78,7 +78,7 @@
 
     <section>
       <div class="content-block">
-        <h2>02. DATABASE SCHEMA</h2>
+        <h2>02. DATASET SCHEMA</h2>
         <h3>Dataset Cleaning</h3>
         <p>
           We found unusually low and high advertised prices, including several listings priced at around $4 per night and a maximum price of $99,999. 
@@ -103,41 +103,25 @@
           As a result, every non-key attribute across the database depends directly and exclusively on its table's primary key, as well as foreign keys from relational tables.
         </p>
       </div>
-      
-    <img src="clip.png" alt="K-means Clusters on 2D PCA Features" style="display: block; margin: 0 auto; max-width: 500px; width: 100%; height: auto;" />
-      
+    <img src="airbnb_ER_diagram.png" alt="Airbnb ER Diagram" />
     </section>
 
-<section class="split-block" style="align-items: center;">
-  <!-- Left Column: Content and Quote -->
-  <div class="split-text">
-    <h2>03. PROTOTYPES</h2>
+<section>
+  <div class="content-block">
+    <h2>03. DATABASE SETUP</h2>
+    <h3>airBnb.sql</h3>
+      <p>
+        To set up our database, we first created our schema (airBnB.sql) in MySQL Workbench. 
+        This defines all 6 tables with appropriate data types, and establishes primary and foreign key constraints. 
+        It also created our City table (1 = Los Angeles, 2 = San Diego, 3 = San Francisco). 
+        When loading our data directly into MySQL Workbench, we ran into some technical difficulties due to the size of the files we were loading. 
+        To combat this, we decided to use a Python script (create_csv.py) to automatically clean the data and load into MySQL.
+      </p>
     <br>
-    <p style="color: #6b7280;">
-      Currently, Pikmin Bloom only has an integration for wheelchair users, which is limited to Apple Watch users (where one push equals 0.5 steps). This leads to leaving Android users and those without wearable tech excluded.
-    </p>
-    
-    <h3>
-      ...since I walk slower than a 'normal' pace, the app doesn't always track my steps accurately... - 'C'
-    </h3>
-    <br>
+    <h3>...</h3>
     <p>
-      We decided to integrate <b>distance-based tracking</b>, as this will allow people with different mobility limitations to be able to have their exercise tracked accurately. A tool that can accurately track movement for everyone helps improve experiences for not only walkers or wheelchair users, but also runners and hikers, proving that designing for the few can improve the experience for many.
+      ...
     </p>
-  </div>
-
-  <!-- Right Column: Phone Video Graphic -->
-  <div class="split-image">
-    <!-- 
-      autoplay: starts the video automatically
-      loop: makes it repeat infinitely
-      muted: required by modern browsers to allow autoplay
-      playsinline: keeps it from opening full-screen on mobile phones
-    -->
-    <video autoplay loop muted playsinline class="portfolio-video">
-      <source src="distance.mp4" type="video/mp4">
-      Your browser does not support the video tag.
-    </video>
   </div>
 </section>
 

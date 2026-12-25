@@ -108,6 +108,7 @@
         This defines all 6 tables with appropriate data types, and establishes primary and foreign key constraints. 
         It also created our City table (1 = Los Angeles, 2 = San Diego, 3 = San Francisco). 
       </p>
+    <img src="setup.png" alt="SQL airBnB Setup" />
     <br>
     <h3>create_csv.py</h3>
     <p>
@@ -115,6 +116,7 @@
       To combat this, we decided to use a Python script (create_csv.py) to automatically clean the data and load into MySQL.
       This file clears the tables from airBnB.sql before loading, so it is safe to re-run on its own.
     </p>
+    <img src="load.png" alt="Python Output" />
     <br>
     <h3>view_clean_listings.sql</h3>
     <p>
@@ -135,7 +137,7 @@
       <div class="content-block">
         <h2>04. SQL QUERIES + ANALYSIS</h2>
         <h3>How are valid listings distributed across annual availability tiers (Unavailable / Blocked (0 days), Low (1–90 days), Moderate (91–270 days), and Year-Round (271–365 days)) in Los Angeles, San Diego, and San Francisco?</h3>
-        <img src="sql1.png" alt="SQL Screenshot" class="sql-screenshot">
+        <img src="sql1.png" alt="SQL Screenshot" class="sql-screenshot" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;">
         <p>
           I used the Clean_Listings view, and then used CASE WHEN to categorize each property's availability_365 into four tiers. Then, I grouped by city_name and availability_tier to count listings and compute average nightly prices per tier.
           <br>
@@ -143,7 +145,7 @@
         </p>
         <br>
         <h3>Who are the top 10 most active reviewers across Los Angeles, San Diego, and San Francisco, and across how many distinct listings have they left reviews?</h3>
-        <img src="sql2.png" alt="SQL Screenshot" class="sql-screenshot">
+        <img src="sql2.png" alt="SQL Screenshot" class="sql-screenshot" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;">
         <p>
           I performed an JOIN between Reviewer and Review on reviewer_ID, grouped by rev.reviewer_ID and rev.reviewer_name (to prevent merging guests who share the same first name), and used COUNT(r.review_ID) and COUNT(DISTINCT r.listing_ID) to measure total reviews and unique properties visited.
           <br>
@@ -151,7 +153,7 @@
         </p>
         <br>
          <h3>Which neighborhoods with at least 20 valid listings have the highest average nightly rates and lowest annual availability across the three cities?</h3>
-        <img src="sql3.png" alt="SQL Screenshot" class="sql-screenshot">
+        <img src="sql3.png" alt="SQL Screenshot" class="sql-screenshot" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;">
         <p>
           I created a reusable VIEW (Neighborhood_Market_Stats) from Clean_Listings that groups by city_name and neighbourhood_name and uses HAVING COUNT(listing_ID) >= 20 to filter out tiny neighborhoods with skewed averages. Overall, it computes listing counts, average price, and average annual availability.
         <br>
@@ -159,7 +161,7 @@
         </p>
         <br>
         <h3>Which reviewers have left reviews in all 3 cities?</h3>
-        <img src="sql4.png" alt="SQL Screenshot" class="sql-screenshot">
+        <img src="sql4.png" alt="SQL Screenshot" class="sql-screenshot" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;">
         <p>
           Instead of a simple IN list, I used 3 correlated EXISTS semi-joins on the Reviewer table. Each subquery joins Review to Clean_Listings and stops scanning as soon as it finds one match in each city. 
           (ex. city_name = 'Los Angeles' AND city_name = 'San Francisco' AND city_name = 'San Diego')
@@ -168,7 +170,7 @@
         </p>
         <br>
         <h3>Which hosts manage more than 10 valid listings, and how many total reviews have their properties accumulated?</h3>
-        <img src="sql5.png" alt="SQL Screenshot" class="sql-screenshot">
+        <img src="sql5.png" alt="SQL Screenshot" class="sql-screenshot" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;">
         <p>
           I created a CTE (Host_Portfolio) that joins Clean_Listings with Review (using a LEFT JOIN so unreviewed properties still count) to calculate each host's valid property count, average price, and total review count. The outer query joins Host and filters for total_listings > 10.
           <br>
@@ -176,7 +178,7 @@
         </p>
         <br>
         <h3>What are the top 3 most expensive valid listings in each city (Los Angeles, San Diego, San Francisco)?</h3>
-        <img src="sql6.png" alt="SQL Screenshot" class="sql-screenshot">
+        <img src="sql6.png" alt="SQL Screenshot" class="sql-screenshot" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;">
         <p>
           Because window functions cannot be filtered directly inside WHERE, I used a CTE (Ranked_City_Listings) to compute DENSE_RANK() OVER (PARTITION BY city_name ORDER BY price DESC) in addition to each city's average price (AVG(price) OVER (PARTITION BY city_name)). The outer query then filters WHERE city_price_rank <= 3.
             <br>
@@ -185,13 +187,13 @@
         <br>
         <h3>How much faster can we count 2024 reviews per listing on the 1.44M-row Review table when we create a composite covering index?</h3>
         <h3>Before Index:</h3>
-        <img src="sql7.png" alt="SQL Screenshot" class="sql-screenshot">
-        <img src="sql8.png" alt="SQL Screenshot" class="sql-screenshot">
+        <img src="sql7.png" alt="SQL Screenshot" class="sql-screenshot" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;">
+        <img src="sql8.png" alt="SQL Screenshot" class="sql-screenshot" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;">
         <h3>Index:</h3>
-        <img src="sql9.png" alt="SQL Screenshot" class="sql-screenshot">
+        <img src="sql9.png" alt="SQL Screenshot" class="sql-screenshot" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;">
         <h3>After Index:</h3>
-        <img src="sql10.png" alt="SQL Screenshot" class="sql-screenshot">
-        <img src="sql11.png" alt="SQL Screenshot" class="sql-screenshot">
+        <img src="sql10.png" alt="SQL Screenshot" class="sql-screenshot" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;">
+        <img src="sql11.png" alt="SQL Screenshot" class="sql-screenshot" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;">
         <p>
           Instead of indexing just one column, I created idx_review_date_listing ON Review(date, listing_ID). Putting date first optimizes the WHERE range filter, and including listing_ID second allows MySQL to satisfy GROUP BY listing_ID directly inside the B-Tree index without reading table rows (Using index).
           <br>
@@ -209,7 +211,7 @@
           In Tableau Desktop, each member's charts are built from their own Custom SQL queries or from the Clean_Listings view, which limits listings to a $20–$5,000 price range (55,988 listings).</p>
         <br>
         <h3>Visualization</h3>
-        <img src="visual.png" alt="Tableau Dashboard" />
+        <img src="visual.png" alt="Tableau Dashboard" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;"/>
         <p>
           The left visualization is a grouped vertical bar chart comparing the count of valid listings across four annual availability tiers in Los Angeles, San Diego, and San Francisco. 
           The tiers are unavailable (0 Days), low (1-90 Days), moderate (91-270 Days), and year-round (271-365 Days). 
@@ -220,7 +222,7 @@
         </p>
         <br>
         <h3>Demonstration</h3>
-        <img src="demo.png" alt="Tableau Demonstation" />
+        <img src="demo.png" alt="Tableau Demonstation" style="max-width: 800px; width: 100%; height: auto; display: block; margin: 20px auto;"/>
         <p>
           Now, when we select a specific bar in the left chart, the right chart is filtered to show only that city’s neighborhoods and recalculate their average prices using just those specific listings from that availability tier. 
           In addition, the dashed average line is also recalculated to only include the listings we chose. 

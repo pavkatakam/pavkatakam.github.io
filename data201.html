@@ -203,19 +203,30 @@
     <section>
       <div class="content-block">
         <h2>05. TABLEAU DASHBOARD</h2>
+        <h3>Connection</h3>
         <p>
-          Overall, this project helped me transition from basic UI knowledge to a <b>production-ready Figma workflow,</b> teaching me how to analyze and replicate an established company's design system.
+          Our interactive dashboard connects directly to our MySQL database, which houses 64,627 listings and 3,243,806 reviews across six 3NF tables (City, Neighbourhood, Host, Listing, Reviewer, and Review). 
+          In Tableau Desktop, each member's charts are built from their own Custom SQL queries or from the Clean_Listings view, which limits listings to a $20–$5,000 price range (55,988 listings).</p>
+        <br>
+        <h3>Visualization</h3>
+        <img src="visual.png" alt="Tableau Dashboard" />
+        <p>
+          The left visualization is a grouped vertical bar chart comparing the count of valid listings across four annual availability tiers in Los Angeles, San Diego, and San Francisco. 
+          The tiers are unavailable (0 Days), low (1-90 Days), moderate (91-270 Days), and year-round (271-365 Days). 
+          This chart helps us visualize how valid listings are distributed across the 3 cities. 
+          In addition, it can display availability tier, city name, listing counts and average nightly rates when hovering over any bar. 
+          Next, the right visualization is a horizontal ranked bar chart showing the top 10 highest-priced neighborhoods per city (filtered to neighborhoods with at least 20 valid listings) with a dashed city average reference line. 
+          Similar to the first visualization, when hovering over any of the bars, the city name, neighbourhood name, and the average price is displayed.
         </p>
         <br>
-        <h3>What I learned...</h3>
-        <ol style="list-style-type: circle; color: #6b7280; padding-left: 30px;">
-           <li><b>User research + testing:</b> While my experience with interviews and data collection translated well for this project, I also learned more about specific tasks needed for user research and testing. </li>
-           <li><b>Figma prototyping:</b> Designing a Figma screen might be doable with minimal experience, but prototyping screens to transition between multiple screens was definitely a learning curve. </li>
-        </ol>
-        <br>
-        <h3>With more time...</h3>
+        <h3>Demonstration</h3>
+        <img src="demo.png" alt="Tableau Demonstation" />
         <p>
-          I would love to work on this project with a different set of individuals: <b>non-Pikmin Bloom users.</b> We designed our project to be accessible for everyone, but with more user testing, we hope to make the interface intuitive for new users as well. 
+          Now, when we select a specific bar in the left chart, the right chart is filtered to show only that city’s neighborhoods and recalculate their average prices using just those specific listings from that availability tier. 
+          In addition, the dashed average line is also recalculated to only include the listings we chose. 
+          In our example above, we clicked on the year-round (271-365 Days) bar under Los Angeles (the highlighted teal bar with 19,521 listings). 
+          Clicking this bar filters the right-hand chart to show only Los Angeles neighborhoods and recalculate their average prices using just those 19,521 year-round LA listings. 
+          When comparing the original dashed average line for LA, viewers can see that the line changed from slightly below 1200 to slightly above 1200.
         </p>
       </div>
     </section> 

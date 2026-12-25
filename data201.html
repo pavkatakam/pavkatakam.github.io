@@ -35,7 +35,7 @@
     </header>
 
     <!-- Project Overview Metrics Grid -->
-    <section class="project-meta-grid">
+    <section class="project-meta-grid" style="grid-template-columns: repeat(3, 1fr); text-align: center;">
       <div class="meta-item">
         <h4>Role</h4>
         <p>Data Analyst</p>
@@ -79,29 +79,33 @@
     <section>
       <div class="content-block">
         <h2>02. DATABASE SCHEMA</h2>
-        <h3>Behind the Screen</h3>
+        <h3>Dataset Cleaning</h3>
         <p>
-          To understand the obstacles within <b>Pikmin Bloom</b>, we combined market analysis with firsthand interviews, including speaking with active users with current or past mobility impairments. We also consulted <b>Steven Weitz</b>, an accessibility advocate and game designer, whose advice helped shape our redesign.
+          We found unusually low and high advertised prices, including several listings priced at around $4 per night and a maximum price of $99,999. 
+          To reduce the effect of extreme prices in our analysis, we created the Clean_Listings view using a price range of $20 to $5,000. 
+          The view contains 55,988 listings, compared with 64,627 records in the Listing table.
         </p>
         <br>
-        <h3>Finding #1: "Step-Count"</h3>
+        <h3>Schema</h3>
         <p>
-          From our interviews, we found that for users with mobility aids, the "step count" was often a inaccurate metric. 
+          To eliminate duplicate data and prevent any anomalies in the Inside Airbnb csv files, we designed a six-table relational schema (City, Neighbourhood, Host, Listing, Reviewer, and Review) in MySQL.
         </p>
-          <ul style="list-style-type: circle; color: #6b7280; padding-left: 30px;">
-            <li><b>The Insight:</b> Users reported that when the app failed to track distance moved due to a slower pace or mobility aid, it resulted in a feeling of discouragement.</li>
-            <li><b>The Change:</b> We realized the problem wasn't just technical accuracy, but an <b>noninclusive environment.</b> This led to our "Motivation to Move" framework, ensuring that each movement is equivalent to a "step."</li>
-          </ul>
         <br>
-        <h3>Finding #2: "Precision"</h3>
+        <h3>Normalization</h3>
         <p>
-          Through observation, we noticed that many of the game features of <b>Pikmin Bloom</b> (plucking petals and tapping small icons) require high-frequency, high-precision motor skills.
+          Our schema satisfies First, Second, and Third Normal Form (1NF–3NF). 
+          First Normal Form (1NF) is achieved by ensuring every column stores atomic, single-valued attributes with no repeating groups across all six relations. 
+          Second Normal Form (2NF) is satisfied because every table uses a single-attribute primary key, eliminating any possibility of partial key dependencies. 
+          Finally, we achieved Third Normal Form (3NF) by decomposing transitive dependencies out of the raw listing and review records. 
+          From listings.csv, we created Host and Neighbourhood. 
+          In addition, we got rid of certain derived values from the rest of the listings features, and created City to combine the 3 relational listing.csv files together. 
+          From review.csv, we split the table into Reviewer as well as Review. 
+          As a result, every non-key attribute across the database depends directly and exclusively on its table's primary key, as well as foreign keys from relational tables.
         </p>
-          <ul style="list-style-type: circle; color: #6b7280; padding-left: 30px;">
-            <li><b>The Insight:</b> For users with limited fine motor control, the repetitive tapping felt both difficult and exhausting.</li>
-            <li><b>The Change:</b> We realized implementing larger interaction areas and "collect all" buttons will allow users with dexterity impairments enjoy the Pikmin Bloom game and community. </li>
-          </ul>
       </div>
+      
+    <img src="clip.png" alt="K-means Clusters on 2D PCA Features" style="display: block; margin: 0 auto; max-width: 500px; width: 100%; height: auto;" />
+      
     </section>
 
 <section class="split-block" style="align-items: center;">
